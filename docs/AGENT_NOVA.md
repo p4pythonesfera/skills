@@ -46,9 +46,12 @@ This loads skills into the AI client; it does not require changing Agent Nova Py
 
 | Agent Nova role | Related skill(s) |
 |-----------------|------------------|
-| Salesforce Developer | `salesforce-apex-author`, `salesforce-coding-standards` |
+| Requirement Analyst | `jira-ticket-analyze` |
+| Salesforce Developer | `salesforce-code-write`, `salesforce-apex-author`, `salesforce-coding-standards` |
 | Code Reviewer | `salesforce-coding-standards` |
-| Solution Architect | `salesforce-coding-standards` (design-relevant rules) |
+| QA Engineer | `salesforce-test-work` |
+| Solution Architect | `salesforce-coding-standards`, `jira-ticket-analyze` |
+| (PR / delivery) | `github-workflow` |
 
 Agent Nova Python agents remain orchestration code. These skills are the portable knowledge/workflows those agents (and other AI tools) can follow.
 

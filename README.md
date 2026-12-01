@@ -1,6 +1,6 @@
 # Salesforce Agent Skills
 
-Portable [Agent Skills](https://agentskills.io/) for Salesforce development. Works with Cursor, Claude Code, Codex/OpenAI, GitHub Copilot (where skills are supported), Agentforce Vibes, and any client that follows the open Agent Skills specification.
+Portable [Agent Skills](https://agentskills.io/) for Salesforce delivery work. Works with Cursor, Claude Code, Codex/OpenAI, GitHub Copilot (where skills are supported), Agentforce Vibes, and any client that follows the open Agent Skills specification.
 
 This library is **independent** of Agent Nova. You can use it alone in any project, and Agent Nova can also consume these skills.
 
@@ -11,18 +11,28 @@ Inspired by [forcedotcom/sf-skills](https://github.com/forcedotcom/sf-skills).
 ```
 sf-agent-skills/
 ├── skills/                          # One folder per skill
+│   ├── jira-ticket-analyze/
+│   ├── salesforce-code-write/
+│   ├── salesforce-apex-author/
 │   ├── salesforce-coding-standards/
-│   │   ├── SKILL.md                 # Required
-│   │   ├── references/              # Optional deep docs
-│   │   └── assets/                  # Optional templates/schemas
-│   └── salesforce-apex-author/
-│       ├── SKILL.md
-│       ├── references/
-│       └── assets/
+│   ├── salesforce-test-work/
+│   └── github-workflow/
 ├── docs/
-│   ├── AUTHORING.md                 # How to add a new skill
-│   └── AGENT_NOVA.md                # Using these skills from Agent Nova
+│   ├── AUTHORING.md
+│   └── AGENT_NOVA.md
 └── README.md
+```
+
+## Suggested workflow
+
+```text
+jira-ticket-analyze
+        ↓
+salesforce-code-write  (+ salesforce-coding-standards / salesforce-apex-author)
+        ↓
+salesforce-test-work
+        ↓
+github-workflow
 ```
 
 ## Install (standalone)
@@ -43,8 +53,6 @@ git clone <your-repo-url> ~/sf-agent-skills
 
 ### Manual use in any project
 
-Copy or symlink a skill folder into a location your AI client loads:
-
 | Client | Typical skills path |
 |--------|---------------------|
 | Cursor (project) | `.cursor/skills/<skill-name>/` |
@@ -56,8 +64,12 @@ Copy or symlink a skill folder into a location your AI client loads:
 
 | Skill | When to use |
 |-------|-------------|
-| [`salesforce-coding-standards`](skills/salesforce-coding-standards/) | Enforce Apex, Trigger, Flow, LWC, field, validation rule, and permission-set standards |
-| [`salesforce-apex-author`](skills/salesforce-apex-author/) | Author or refactor Apex classes/triggers that follow those standards |
+| [`jira-ticket-analyze`](skills/jira-ticket-analyze/) | Read and understand Jira tickets; extract AC, blockers, clarity |
+| [`salesforce-code-write`](skills/salesforce-code-write/) | Implement Salesforce metadata/code from a clear requirement |
+| [`salesforce-apex-author`](skills/salesforce-apex-author/) | Deep Apex/trigger authoring patterns |
+| [`salesforce-coding-standards`](skills/salesforce-coding-standards/) | Enforce Apex, Flow, LWC, field, VR, permission-set standards |
+| [`salesforce-test-work`](skills/salesforce-test-work/) | Apex tests, AC test matrix, QA report before merge |
+| [`github-workflow`](skills/github-workflow/) | Branches, commits, PRs, review feedback, CI on GitHub |
 
 ## Agent Nova
 
